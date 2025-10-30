@@ -1,20 +1,49 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Example</ion-title>
   </ion-toolbar>
 </ion-header>
+<ion-content color="light">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <h2>Datos Básicos</h2>
+  <p><strong>Nombre:</strong>{{ nombre }}</p>
+  <p><strong>edad:</strong>{{ edad }}</p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  @if (estaActivo) {
+    <ion-badge color="success">Activo</ion-badge>
+  } @else {
+    <ion-badge color="medium">Inactivo</ion-badge>
+  }
+
+  <h3>Nombres:</h3>
+  <ion-list>
+    @for (n of nombres; track n) {
+        <ion-item>{{ n }}</ion-item>
+    }
+  </ion-list>
+
+  <h3>Edades:</h3>
+  <ion-list>
+    @for (e of edades; track e) {
+      <ion-item>{{ e }}</ion-item>
+    }
+  </ion-list>
+
+  <h2 class="ion-margin-top">Objeto Persona:</h2>
+  <ion-card>
+      <ion-card-header>
+        <ion-card-title> {{ persona.nombre }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Edad:</strong>{{ persona.edad }}</p>
+        <p><strong>Comuna:</strong>{{ persona.comuna }}</p>
+        <p><strong>Pais:</strong>{{ persona.pais }}</p>
+      </ion-card-content>
+  </ion-card>
+
+  <h3>Saludo Generado desde función:</h3>
+  <ion-text color="danger"> {{ obtenerSaludo() }}</ion-text>
 </ion-content>
+
+
+
